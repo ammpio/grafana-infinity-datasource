@@ -61,8 +61,9 @@ func getBaseHTTPClient(settings models.InfinitySettings) *http.Client {
 		TLSClientConfig: tlsConfig,
 	}
 	return &http.Client{
-		Transport: transport,
-		Timeout:   time.Second * time.Duration(settings.TimeoutInSeconds),
+		Transport:     transport,
+		Timeout:       time.Second * time.Duration(settings.TimeoutInSeconds),
+		CheckRedirect: checkRedirect(settings.InstanceBrand),
 	}
 }
 
@@ -84,6 +85,7 @@ func NewClient(settings models.InfinitySettings) (client *Client, err error) {
 	httpClient = ApplyOAuthClientCredentials(httpClient, settings)
 	httpClient = ApplyOAuthJWT(httpClient, settings)
 	httpClient = ApplyAWSAuth(httpClient, settings)
+	httpClient.CheckRedirect = checkRedirect(settings.InstanceBrand)
 	return &Client{
 		Settings:   settings,
 		HttpClient: httpClient,

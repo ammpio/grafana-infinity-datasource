@@ -27,6 +27,7 @@ const (
 	headerKeyIdToken       = "X-ID-Token"
 	headerKeyGrafanaUser   = "X-Grafana-User"
 	headerKeyGrafanaOrg    = "X-Grafana-Org"
+	headerKeyGrafanaBrand  = "X-Grafana-Brand"
 )
 
 func ApplyAcceptHeader(query querySrv.Query, settings models.InfinitySettings, req *http.Request, includeSect bool) *http.Request {
