@@ -87,6 +87,7 @@ type InfinitySettings struct {
 	OpenAPIUrl           string
 	OpenAPIBaseUrl       string
 	ReferenceData        []RefData
+	InstanceBrand        InstanceBrand
 }
 
 func (s *InfinitySettings) Validate() error {
@@ -131,6 +132,7 @@ type InfinitySettingsJson struct {
 }
 
 func LoadSettings(config backend.DataSourceInstanceSettings) (settings InfinitySettings, err error) {
+	settings.InstanceBrand = LoadInstanceBrand()
 	settings.URL = config.URL
 	if config.URL == "__IGNORE_URL__" {
 		settings.URL = ""

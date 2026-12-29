@@ -33,6 +33,7 @@ func GetRequest(settings models.InfinitySettings, body io.Reader, query querySrv
 	req = ApplyForwardedOAuthIdentity(requestHeaders, settings, req, includeSect)
 	req = SetGrafanaUserHeader(query, req)
 	req = SetGrafanaOrgHeader(query, req)
+	req = SetGrafanaBrandHeader(settings, req)
 	return req, err
 }
 
